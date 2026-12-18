@@ -8,7 +8,7 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 for architecture in fsd layered framework-native; do
   target="$TMP_DIR/$architecture"
   echo "==> Generating $architecture profile"
-  copier copy --defaults \
+  copier copy --trust --defaults \
     --data "project_name=smoke-$architecture" \
     --data "architecture=$architecture" \
     "$ROOT_DIR" "$target"
