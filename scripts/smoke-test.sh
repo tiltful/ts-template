@@ -38,6 +38,7 @@ for framework in "${frameworks[@]}"; do
       next_version="$(bun run release:version)"
       [[ "$next_version" == *"0.2.0"* ]]
       bun run release:notes | grep -q "exercise release tooling"
+      test -z "$(git status --porcelain)"
       bunx release-it --ci
       bun install --frozen-lockfile
       grep -Fq '"version": "0.2.0"' package.json
