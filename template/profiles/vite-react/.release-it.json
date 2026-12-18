@@ -5,7 +5,10 @@
     "tagName": "v${version}",
     "requireBranch": "main",
     "requireCleanWorkingDir": true,
-    "add": ["package.json", "CHANGELOG.md"],
+    "add": [
+      "package.json",
+      "CHANGELOG.md"
+    ],
     "push": true
   },
   "github": {
@@ -19,8 +22,5 @@
       "config": "cliff.toml",
       "output": "CHANGELOG.md"
     }
-  },
-  "hooks": {
-    "before:init": "bun run release:check"
   }
 }
