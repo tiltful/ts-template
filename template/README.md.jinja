@@ -1,0 +1,38 @@
+# {{ project_name }}
+
+A TypeScript application built with Next.js and the Tilt TypeScript template.
+
+## Requirements
+
+- Node.js 26
+- pnpm 10
+
+## Getting started
+
+```bash
+mise install
+pnpm install
+pnpm dev
+```
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm typecheck` | Run TypeScript checks |
+| `pnpm check:architecture` | Validate architecture boundaries |
+| `pnpm format` | Format source files |
+
+## Architecture
+
+Selected profile: **{{ architecture }}**.
+
+- `fsd`: Feature-Sliced Design with public slice APIs and enforced layer boundaries.
+- `layered`: a lightweight feature-oriented structure.
+- `framework-native`: keep the framework conventions with a small components directory.
+
+The Next.js App Router lives in the root `app/` directory. In the FSD profile, it is a framework-owned routing layer; the FSD application code lives under `src/`.
