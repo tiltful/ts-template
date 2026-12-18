@@ -25,6 +25,7 @@ for framework in "${frameworks[@]}"; do
           git init -b main
           git config user.name "Template Smoke Test"
           git config user.email "template-smoke@example.invalid"
+      git remote add origin https://github.com/example/release-smoke.git
           git add -A
           git commit -m "✨ feat: initialize release fixture"
           git tag -a v0.1.0 -m "Initial version v0.1.0"
