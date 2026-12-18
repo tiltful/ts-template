@@ -1,5 +1,4 @@
 [tools]
-node = "26"
-pnpm = "10.0.0"
+bun = "1.4.5"
 task = "3"
 git-cliff = "2"

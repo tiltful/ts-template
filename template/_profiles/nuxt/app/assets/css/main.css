@@ -1,6 +1,0 @@
-:root { font-family: Arial, Helvetica, sans-serif; color: #171717; background: #f7f7f8; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; }
-main { display: grid; min-height: 100vh; place-content: center; padding: 2rem; }
-h1 { margin: 0; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.05em; }
-p { max-width: 42rem; color: #555; line-height: 1.7; }

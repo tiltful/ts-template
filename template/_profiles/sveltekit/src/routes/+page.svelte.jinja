@@ -1,8 +1,0 @@
-{% if architecture == "fsd" %}
-<script lang="ts">import { HomePage } from "../lib/architecture/fsd/pages/home";</script>
-{% elif architecture == "layered" %}
-<script lang="ts">import { HomePage } from "../lib/architecture/layered/features/home";</script>
-{% else %}
-<script lang="ts">import { HomePage } from "../lib/architecture/framework-native/components/home";</script>
-{% endif %}
-<HomePage />

@@ -17,33 +17,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 26
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.0.0
+          bun-version: 1.4.5
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: if [ -f bun.lock ]; then bun install --frozen-lockfile; else bun install; fi
       - name: Lint
-        run: pnpm lint
+        run: bun run lint
       - name: Type check
-        run: pnpm typecheck
+        run: bun run typecheck
       - name: Unit tests
-        run: pnpm test
+        run: bun run test
       - name: Architecture check
-        run: pnpm check:architecture
+        run: bun run check:architecture
       - name: Commit message format
         run: |
-          printf '✨ feat: smoke test\n' | pnpm exec commitlint
+          printf '✨ feat: smoke test\n' | bunx commitlint
       - name: Production build
-        run: pnpm build
+        run: bun run build
       - name: Production preview smoke test
         run: |
-          pnpm start > /tmp/app-start.log 2>&1 &
+          bun run start > /tmp/app-start.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          if ! curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ >/dev/null; then
+          if ! curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ >/dev/null; then
             cat /tmp/app-start.log
             exit 1
           fi
