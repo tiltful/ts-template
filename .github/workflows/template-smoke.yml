@@ -53,3 +53,16 @@ jobs:
       - name: Production build
         working-directory: /tmp/generated
         run: pnpm build
+      - name: Commit message format
+        working-directory: /tmp/generated
+        run: printf '✨ feat: smoke test\n' | pnpm exec commitlint
+      - name: Production start smoke test
+        working-directory: /tmp/generated
+        run: |
+          pnpm start > /tmp/next-start.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          if ! curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ >/dev/null; then
+            cat /tmp/next-start.log
+            exit 1
+          fi

@@ -14,6 +14,6 @@ tasks:
   check:
     desc: Run repository-level checks
     cmds:
-      - python -c "import yaml; yaml.safe_load(open('copier.yml', encoding='utf-8'))"
+      - copier --version
       - bash -n scripts/smoke-test.sh
       - git diff --check
