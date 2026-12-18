@@ -2,7 +2,7 @@
 
 A reusable Copier template for modern TypeScript frontend and full-stack applications.
 
-## Supported profiles
+## Available profiles
 
 | Framework | Runtime | Package manager | Architecture |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ A reusable Copier template for modern TypeScript frontend and full-stack applica
 | Vite + React | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native |
 | TanStack Start | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native |
 
-Only combinations listed in [the compatibility matrix](docs/compatibility.md) are currently supported. Planned frameworks are not exposed as working choices until their generated projects pass the smoke suite.
+These are scaffolded profiles, not yet a claim of full compatibility. A profile is considered supported only after all architecture variants pass the generated-project smoke suite; see [the compatibility matrix](docs/compatibility.md).
 
 ## Generate a project
 
@@ -36,4 +36,4 @@ Copier records the answers in `.copier-answers.yml`, allowing projects to receiv
 
 ## Status
 
-Work in progress. All six framework profiles are scaffolded. Their full generated-project validation matrix is in progress; the compatibility matrix is the authority for which profiles are supported.
+Work in progress. All six framework choices are present, but validation is not complete. Do not treat a profile as production-ready until its full generated-project matrix passes.
