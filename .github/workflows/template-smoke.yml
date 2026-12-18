@@ -55,7 +55,8 @@ jobs:
         run: pnpm build
       - name: Commit message format
         working-directory: /tmp/generated
-        run: printf '✨ feat: smoke test\n' | pnpm exec commitlint
+        run: |
+          printf '✨ feat: smoke test\n' | pnpm exec commitlint
       - name: Production start smoke test
         working-directory: /tmp/generated
         run: |

@@ -32,7 +32,8 @@ jobs:
       - name: Architecture check
         run: pnpm check:architecture
       - name: Commit message format
-        run: printf '✨ feat: smoke test\n' | pnpm exec commitlint
+        run: |
+          printf '✨ feat: smoke test\n' | pnpm exec commitlint
       - name: Production build
         run: pnpm build
       - name: Production start smoke test
