@@ -7,6 +7,7 @@
     "requireCleanWorkingDir": true,
     "add": [
       "package.json",
+      "bun.lock",
       "CHANGELOG.md"
     ],
     "push": true
@@ -22,5 +23,8 @@
       "config": "cliff.toml",
       "output": "CHANGELOG.md"
     }
+  },
+  "hooks": {
+    "after:bump": "bun install --lockfile-only"
   }
 }
