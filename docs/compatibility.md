@@ -10,8 +10,8 @@ This file is the source of truth for combinations exposed by the Copier question
 | SvelteKit | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native | Generated install, ESLint, svelte-check, architecture check, production build/start and release-tool smoke |
 | Nuxt 4 | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native | Generated install, lint, typecheck, architecture check, production build/start and release-tool smoke |
 | Astro 6 | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native | Generated install, lint, typecheck, architecture check, production build/start and release-tool smoke |
-| Vite + React | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native | All checks above plus unit tests |
-| TanStack Start | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native | All checks above plus unit tests |
+| Vite + React | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native | Generated install, lint, typecheck, unit tests, architecture check, production build/start and release-tool smoke |
+| TanStack Start | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native | Generated install, lint, typecheck, unit tests, architecture check, production build/start and release-tool smoke |
 
 ## Support policy
 
