@@ -20,22 +20,6 @@ framework:
     TanStack Start: tanstack-start
   default: nextjs
 
-runtime:
-  type: str
-  help: "Select the JavaScript runtime."
-  choices:
-    Node.js 26: node
-  default: node
-  when: false
-
-package_manager:
-  type: str
-  help: "Select the package manager."
-  choices:
-    pnpm 10: pnpm
-  default: pnpm
-  when: false
-
 architecture:
   type: str
   help: "Choose the frontend application architecture."
