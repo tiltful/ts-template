@@ -68,6 +68,11 @@ tasks:
     cmds:
       - bun run release:check
 
+  release:init:
+    desc: Create the initial v0.1.0 baseline tag (run once after pushing main)
+    cmds:
+      - bun run release:init
+
   release:dry:
     desc: Preview release without changing files or Git refs
     cmds:
