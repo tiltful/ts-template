@@ -1,5 +1,4 @@
 [tools]
-node = "26"
-pnpm = "10"
+bun = "1.4.5"
 task = "3"
 uv = "0.14.0"
