@@ -1,7 +1,9 @@
 {% if architecture == "fsd" %}
 import { Welcome } from "@/features/welcome";
 {% elif architecture == "layered" %}
-import { Welcome } from "@/shared";
+import { Welcome } from "@/shared/welcome";
+{% else %}
+import { Welcome } from "@/components/welcome";
 {% endif %}
 
 export function HomePage() {
@@ -12,7 +14,7 @@ export function HomePage() {
         <p>
           {% if architecture == "fsd" %}A clean starting point with Feature-Sliced Design.{% elif architecture == "layered" %}A lightweight, feature-oriented application structure.{% else %}A clean starting point using native Next.js conventions.{% endif %}
         </p>
-        {% if architecture != "framework-native" %}<Welcome />{% endif %}
+        <Welcome />
       </section>
     </main>
   );
