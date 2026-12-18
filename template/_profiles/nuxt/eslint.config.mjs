@@ -13,6 +13,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ["app/pages/**/*.vue", "app/architecture/**/*.vue"],
+    rules: { "vue/multi-word-component-names": "off" },
+  },
+  {
     ignores: [".nuxt/**", ".output/**", "node_modules/**"],
   },
 );
