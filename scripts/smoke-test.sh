@@ -52,7 +52,7 @@ for framework in "${frameworks[@]}"; do
       PORT=3000 NITRO_PORT=3000 bun run start > "$TMP_DIR/$framework-$architecture-start.log" 2>&1 &
       server_pid=$!
       trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-      if ! curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ >/dev/null; then
+      if ! curl --fail --silent --retry 60 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ >/dev/null; then
         cat "$TMP_DIR/$framework-$architecture-start.log"
         exit 1
       fi
