@@ -1,10 +1,10 @@
 <script lang="ts">
 {% if architecture == "fsd" %}
-  import { Welcome } from "#lib/architecture/fsd/features/welcome";
+  import { Welcome } from "../../../features/welcome";
 {% elif architecture == "layered" %}
-  import { Welcome } from "#lib/architecture/layered/shared/welcome";
+  import { Welcome } from "../../../shared/welcome";
 {% else %}
-  import { Welcome } from "#lib/architecture/framework-native/components/welcome";
+  import { Welcome } from "../../../components/welcome";
 {% endif %}
 </script>
 
