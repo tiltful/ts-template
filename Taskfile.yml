@@ -17,3 +17,13 @@ tasks:
       - copier --version
       - bash -n scripts/smoke-test.sh
       - git diff --check
+
+  changelog:
+    desc: Generate the template repository changelog
+    cmds:
+      - git-cliff -o CHANGELOG.md
+
+  changelog:unreleased:
+    desc: Preview unreleased template changes
+    cmds:
+      - git-cliff --unreleased --strip header

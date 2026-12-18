@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/release-it@21/schema/release-it.json",
+  "git": {
+    "commitMessage": "🔖 chore(release): v${version}",
+    "tagName": "v${version}",
+    "requireBranch": "main",
+    "requireCleanWorkingDir": true,
+    "add": ["package.json", "CHANGELOG.md"],
+    "push": true
+  },
+  "github": {
+    "release": false
+  },
+  "npm": {
+    "publish": false
+  },
+  "plugins": {
+    "release-it-git-cliff": {
+      "config": "cliff.toml",
+      "output": "CHANGELOG.md"
+    }
+  },
+  "hooks": {
+    "before:init": "bun run release:check"
+  }
+}

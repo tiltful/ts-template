@@ -57,3 +57,48 @@ tasks:
     desc: Generate the changelog from Git history
     cmds:
       - git-cliff -o CHANGELOG.md
+
+  changelog:unreleased:
+    desc: Preview unreleased changelog entries
+    cmds:
+      - git-cliff --unreleased --strip header
+
+  release:check:
+    desc: Run checks and production build before releasing
+    cmds:
+      - bun run release:check
+
+  release:dry:
+    desc: Preview release without changing files or Git refs
+    cmds:
+      - bun run release:dry
+
+  release:version:
+    desc: Print the next version suggested by Git-Cliff
+    cmds:
+      - bun run release:version
+
+  release:notes:
+    desc: Preview unreleased release notes
+    cmds:
+      - bun run release:notes
+
+  release:
+    desc: Bump version, update changelog, commit, tag and push
+    cmds:
+      - bun run release
+
+  release:patch:
+    desc: Create a patch release
+    cmds:
+      - bun run release:patch
+
+  release:minor:
+    desc: Create a minor release
+    cmds:
+      - bun run release:minor
+
+  release:major:
+    desc: Create a major release
+    cmds:
+      - bun run release:major
