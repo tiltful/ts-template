@@ -1,0 +1,61 @@
+{% if architecture == "fsd" %}import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+
+const root = path.resolve("src");
+const layers = ["app", "pages", "widgets", "features", "entities", "shared"];
+const allowed = {
+  app: new Set(["pages", "widgets", "features", "entities", "shared"]),
+  pages: new Set(["widgets", "features", "entities", "shared"]),
+  widgets: new Set(["features", "entities", "shared"]),
+  features: new Set(["entities", "shared"]),
+  entities: new Set(["shared"]),
+  shared: new Set(),
+};
+
+async function collect(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...(await collect(fullPath)));
+    else if (/\.(ts|tsx)$/.test(entry.name)) files.push(fullPath);
+  }
+  return files;
+}
+
+const errors = [];
+for (const file of await collect(root)) {
+  const relative = path.relative(root, file).split(path.sep);
+  const sourceLayer = relative[0];
+  if (!layers.includes(sourceLayer)) continue;
+  const sourceSlice = relative.length > 2 ? relative[1] : null;
+  const source = await readFile(file, "utf8");
+  const imports = [...source.matchAll(/(?:from\s*|import\s*)["']@\/([^"']+)["']/g)];
+
+  for (const match of imports) {
+    const target = match[1].split("/");
+    const targetLayer = target[0];
+    const targetSlice = target.length > 1 ? target[1] : null;
+    if (!layers.includes(targetLayer)) continue;
+
+    if (sourceLayer !== targetLayer && !allowed[sourceLayer].has(targetLayer)) {
+      errors.push(path.relative(process.cwd(), file) + ": " + sourceLayer + " cannot import " + targetLayer);
+    }
+    if (sourceLayer === targetLayer && sourceSlice && targetSlice && sourceSlice !== targetSlice) {
+      errors.push(path.relative(process.cwd(), file) + ": cross-slice import within " + sourceLayer);
+    }
+    if (target.length > 2 && targetSlice) {
+      errors.push(path.relative(process.cwd(), file) + ": import " + match[1] + " bypasses the public slice API");
+    }
+  }
+}
+
+if (errors.length) {
+  console.error("FSD boundary violations:");
+  for (const error of errors) console.error("- " + error);
+  process.exitCode = 1;
+} else {
+  console.log("FSD boundaries look good.");
+}
+{% else %}console.log("No FSD boundary rules are required for the {{ architecture }} architecture.");
+{% endif %}
