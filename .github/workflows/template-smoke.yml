@@ -1,0 +1,56 @@
+name: Template smoke tests
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Generate and build (${{ matrix.architecture }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        architecture: [fsd, layered, framework-native]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Copier
+        run: uv tool install copier
+      - name: Generate project
+        run: |
+          copier copy --defaults \
+            --data "project_name=smoke-${{ matrix.architecture }}" \
+            --data "architecture=${{ matrix.architecture }}" \
+            . /tmp/generated
+      - name: Install dependencies
+        working-directory: /tmp/generated
+        run: pnpm install --no-frozen-lockfile
+      - name: Lint
+        working-directory: /tmp/generated
+        run: pnpm lint
+      - name: Type check
+        working-directory: /tmp/generated
+        run: pnpm typecheck
+      - name: Architecture check
+        working-directory: /tmp/generated
+        run: pnpm check:architecture
+      - name: Production build
+        working-directory: /tmp/generated
+        run: pnpm build
