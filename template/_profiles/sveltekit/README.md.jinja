@@ -19,6 +19,6 @@ pnpm dev
 
 Selected architecture: **{{ architecture }}**.
 
-SvelteKit owns filesystem routing in `src/routes`. Keep `+page`, `+layout`, and `+server` files as thin adapters. Application modules live under `src/lib/architecture/{{ architecture }}/` and are imported through the `#lib` package subpath alias.
+SvelteKit owns filesystem routing in `src/routes`. Keep `+page`, `+layout`, and `+server` files as thin adapters. Application modules live under `src/lib/architecture/{{ architecture }}/` and are imported from the route adapters and other slices using explicit module paths.
 
 For FSD, route components compose the `pages` layer; SvelteKit's `+page.svelte` remains the framework route entry rather than being replaced by a React-style pages directory.

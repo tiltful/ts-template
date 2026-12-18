@@ -164,22 +164,33 @@ FSD is a shared architectural model, not one identical directory layout copied b
 - Keep the Next.js App Router in the root `app/` directory. Its framework-owned routing tree is separate from the FSD `app` layer.
 
 **SvelteKit**
-- SvelteKit's filesystem routing and `$lib` conventions need an explicit adapter; do not simply drop a generic FSD tree into `src/lib`.
-- For the strict FSD profile, use SvelteKit's supported `kit.files` configuration to place its route tree under `src/app/routes`, set the application template under `src/app`, and make the FSD layer directories available from the source root through configured aliases.
-- Keep `+page`, `+layout`, `+server`, and other route convention files as thin framework entry points. They import page/widget/feature public APIs; they should not become an alternative home for business logic.
-- Validate the resulting `$app` reserved alias behavior, generated type paths, adapter/build output, and server/client module boundaries with a real generated SvelteKit project.
-- The framework-native SvelteKit profile should retain the standard `src/routes` and `src/lib` conventions.
+- Retain SvelteKit's standard `src/routes` and `src/lib` conventions. Do not repurpose its route tree or pretend its `+page.svelte` files are interchangeable with React page modules.
+- Place application modules under `src/lib/architecture/<architecture>/`. In FSD mode, the `pages` layer contains reusable Svelte page components, while `src/routes/+page.svelte` and other `+` files remain thin framework adapters.
+- Use Svelte 5 components and snippets, `svelte-check` for component-aware diagnostics, and SvelteKit's generated route types.
+- Use the Node adapter for the default Node.js deployment profile; other adapters can be optional integrations.
+- Preserve SvelteKit's server/client module boundaries and test `+server` routes separately from client components.
 
-**Nuxt**
-- Treat Nuxt's `pages/`, `app/`, `server/`, and auto-import conventions as framework-owned boundaries.
-- Keep FSD slices in a separate configured source area and use thin route/page adapters. Verify aliases and auto-import behavior instead of assuming they match a React setup.
+**Nuxt 4**
+- Keep Nuxt's framework-owned `app/pages`, `app/app.vue`, and root `server/` conventions.
+- Place FSD modules in `app/architecture/fsd`, separate from `app/pages`; page components are thin adapters that compose FSD public APIs.
+- Keep Nitro server routes and server-only modules out of the Vue application layer. Nuxt auto-imports must not bypass FSD public APIs.
+- Use Nuxt's generated TypeScript configuration and `nuxt typecheck` with the supported TypeScript/Vue checker versions.
 
 **Astro**
-- Keep Astro's `src/pages` filesystem routes as thin adapters and place FSD layers in a separate source subtree (for example, `src/features`, `src/entities`, and `src/shared`, with any required layer directories).
-- Astro pages and endpoints compose FSD modules through their public APIs; framework-specific islands and integrations stay in the appropriate UI slices.
+- Keep filesystem routes in `src/pages` and put FSD layers in the separate `src/architecture/fsd` tree.
+- Use thin `.astro` route adapters and components; Astro frontmatter is server-side by default. Client interactivity belongs in explicit framework islands.
+- The initial profile uses the official Node adapter so SSR and API routes work in the generated application. Static-only output can be an optional later deployment choice.
 
-**Vite + React and TanStack Start**
-- Use a conventional FSD source tree with framework routing entries kept separate or treated as thin adapters according to the selected router.
+**Vite + React**
+- Keep the client entry in `src/main.tsx` and `src/App.tsx`; the app component is a thin composition boundary.
+- Use the conventional FSD tree under `src/architecture/fsd` with TypeScript path aliases and tested layer boundaries.
+- This profile is a client-rendered SPA; do not imply that it includes a server runtime. Full-stack APIs require a separate backend or an optional server integration.
+
+**TanStack Start**
+- Keep file-based route entries in `src/routes` and router configuration in `src/router.tsx`.
+- Put FSD layers under `src/architecture/fsd`; route files should compose page public APIs and keep server handlers separate from client UI.
+- Use the Start Vite plugin to generate the route tree, and Nitro's Node preset/output for the default production server.
+- Preserve Start's server/client import protection and use server functions for app-internal server logic or server routes for public HTTP endpoints.
 
 ### FSD generated example
 

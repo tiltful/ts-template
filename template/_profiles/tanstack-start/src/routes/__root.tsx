@@ -5,9 +5,11 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
+    links: [{ rel: "stylesheet", href: appCss }],
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
