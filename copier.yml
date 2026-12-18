@@ -13,8 +13,8 @@ framework:
   help: "Select the framework profile."
   choices:
     Next.js (App Router): nextjs
+    SvelteKit: sveltekit
   default: nextjs
-  when: false
 
 runtime:
   type: str
@@ -40,3 +40,6 @@ architecture:
     Lightweight layered: layered
     Framework-native: framework-native
   default: fsd
+
+tasks:
+  - command: "python scripts/apply-profile.py"

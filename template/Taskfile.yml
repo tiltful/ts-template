@@ -17,7 +17,7 @@ tasks:
       - pnpm build
 
   start:
-    desc: Start the production server
+    desc: Start the production server or preview
     cmds:
       - pnpm start
 
@@ -27,7 +27,7 @@ tasks:
       - pnpm lint
 
   typecheck:
-    desc: Run TypeScript checks
+    desc: Run framework type checks
     cmds:
       - pnpm typecheck
 
@@ -42,6 +42,11 @@ tasks:
     desc: Format the project
     cmds:
       - pnpm format
+
+  format:check:
+    desc: Verify formatting
+    cmds:
+      - pnpm format:check
 
   hooks:install:
     desc: Install Git hooks (run after git init)

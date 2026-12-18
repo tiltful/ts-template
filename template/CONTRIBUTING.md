@@ -24,7 +24,7 @@ git init
 task hooks:install
 ```
 
-The commit-msg hook validates **Gitmoji + Conventional Commits**, for example:
+The commit-msg hook validates **Gitmoji + Conventional Commits**:
 
 ```text
 ✨ feat: add account settings
@@ -33,8 +33,6 @@ The commit-msg hook validates **Gitmoji + Conventional Commits**, for example:
 ```
 
 ## Changelog
-
-Use Git-Cliff to generate the changelog:
 
 ```bash
 task changelog

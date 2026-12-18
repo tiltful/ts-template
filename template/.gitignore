@@ -1,21 +1,18 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
+# Generated files
+node_modules/
+dist/
+build/
+.output/
+.next/
+.svelte-kit/
+.astro/
+.vercel/
 
-# Next.js
-/.next/
-/out/
-/build/
-
-# tooling
-.DS_Store
-*.tsbuildinfo
-
-# local environment
+# Local configuration
 .env
 .env.*
 !.env.example
 
-# deployment
-.vercel
+# Tooling
+.DS_Store
+*.tsbuildinfo
