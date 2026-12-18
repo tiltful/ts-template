@@ -4,8 +4,8 @@
 
 ```bash
 mise install
-pnpm install
-pnpm dev
+bun install
+bun run dev
 ```
 
 ## Checks
