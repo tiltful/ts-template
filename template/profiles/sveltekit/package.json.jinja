@@ -13,7 +13,14 @@
     "check:architecture": "bun scripts/check-architecture.mjs",
     "commitlint": "commitlint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "release": "release-it",
+    "release:dry": "release-it --dry-run",
+    "release:version": "release-it --release-version",
+    "release:notes": "release-it --changelog",
+    "release:patch": "release-it -i patch",
+    "release:minor": "release-it -i minor",
+    "release:major": "release-it -i major"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.0.0",
@@ -30,6 +37,8 @@
     "svelte-check": "^4.3.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.0",
-    "vite": "^7.2.2"
+    "vite": "^7.2.2",
+    "release-it": "^21.3.0",
+    "release-it-git-cliff": "^0.2.1"
   }
 }
