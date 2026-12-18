@@ -31,14 +31,14 @@ for framework in "${frameworks[@]}"; do
       git commit -m "✨ feat: initialize release fixture"
       git push -u origin main
       bun run release:init
-      printf "release tooling smoke test\\n" > RELEASE_SMOKE.md
+      printf "release tooling smoke test\n" > RELEASE_SMOKE.md
       git add RELEASE_SMOKE.md
       git commit -m "✨ feat: exercise release tooling"
       git push origin main
       next_version="$(bun run release:version)"
       [[ "$next_version" == *"0.2.0"* ]]
       bun run release:notes | grep -q "exercise release tooling"
-      printf '🔖 chore(release): v0.2.0\\n' | bunx commitlint
+      printf '🔖 chore(release): v0.2.0\n' | bunx commitlint
     )
     bun --cwd "$target" run lint
     bun --cwd "$target" run typecheck
