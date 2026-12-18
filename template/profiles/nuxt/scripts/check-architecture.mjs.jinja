@@ -1,0 +1,62 @@
+import console from "node:console";
+{% if architecture == "fsd" %}import { existsSync } from "node:fs";
+import process from "node:process";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+
+const root = path.resolve("app/architecture/fsd");
+const layers = ["app", "pages", "widgets", "features", "entities", "shared"];
+const allowed = {
+  app: new Set(["pages", "widgets", "features", "entities", "shared"]),
+  pages: new Set(["widgets", "features", "entities", "shared"]),
+  widgets: new Set(["features", "entities", "shared"]),
+  features: new Set(["entities", "shared"]),
+  entities: new Set(["shared"]),
+  shared: new Set(),
+};
+
+async function collect(directory) {
+  const files = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...(await collect(fullPath)));
+    else if (/\.(ts|tsx|svelte|vue|astro)$/.test(entry.name)) files.push(fullPath);
+  }
+  return files;
+}
+function sourceForAnalysis(file, source) {
+  if (!/\.(svelte|vue|astro)$/.test(file)) return source;
+  return [...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map((match) => match[1]).join("\n");
+}
+function resolveTarget(file, specifier) {
+  const alias = specifier.match(/^(?:~\/architecture\/fsd\/|@\/architecture\/fsd\/)(.+)$/);
+  if (alias) return path.resolve(root, alias[1]);
+  if (specifier.startsWith(".")) return path.resolve(path.dirname(file), specifier);
+  return null;
+}
+function publicApiExists(target) {
+  return [target, ...[".ts", ".tsx", ".svelte", ".vue", ".astro"].map((ext) => target + ext), path.join(target, "index.ts"), path.join(target, "index.tsx")].some(existsSync);
+}
+const errors = [];
+for (const file of await collect(root)) {
+  const relative = path.relative(root, file).split(path.sep);
+  const sourceLayer = relative[0], sourceSlice = relative[1] ?? null;
+  if (!layers.includes(sourceLayer)) continue;
+  const source = sourceForAnalysis(file, await readFile(file, "utf8"));
+  const imports = [...source.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*)["']([^"']+)["']/g)];
+  for (const match of imports) {
+    const targetPath = resolveTarget(file, match[1]);
+    if (!targetPath || !targetPath.startsWith(root + path.sep)) continue;
+    const target = path.relative(root, targetPath).split(path.sep);
+    const targetLayer = target[0], targetSlice = target[1] ?? null;
+    if (!layers.includes(targetLayer)) continue;
+    if (sourceLayer !== targetLayer && !allowed[sourceLayer].has(targetLayer)) errors.push(file + ": " + sourceLayer + " cannot import " + targetLayer);
+    if (sourceLayer === targetLayer && sourceSlice && targetSlice && sourceSlice !== targetSlice) errors.push(file + ": cross-slice import within " + sourceLayer);
+    if ((sourceLayer !== targetLayer || sourceSlice !== targetSlice) && target.length > 2) errors.push(file + ": deep import bypasses public slice API: " + match[1]);
+    if (target.length === 2 && !publicApiExists(targetPath)) errors.push(file + ": missing public API for " + match[1]);
+  }
+}
+if (errors.length) { console.error("FSD boundary violations:"); for (const error of errors) console.error("- " + error); process.exitCode = 1; }
+else console.log("FSD boundaries look good.");
+{% else %}console.log("No FSD boundary rules are required for the {{ architecture }} architecture.");
+{% endif %}

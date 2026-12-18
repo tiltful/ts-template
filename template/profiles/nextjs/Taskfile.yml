@@ -1,0 +1,59 @@
+version: "3"
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  dev:
+    desc: Start the development server
+    cmds:
+      - pnpm dev
+
+  build:
+    desc: Build for production
+    cmds:
+      - pnpm build
+
+  start:
+    desc: Start the production server or preview
+    cmds:
+      - pnpm start
+
+  lint:
+    desc: Run ESLint
+    cmds:
+      - pnpm lint
+
+  typecheck:
+    desc: Run framework type checks
+    cmds:
+      - pnpm typecheck
+
+  check:
+    desc: Run all static checks
+    cmds:
+      - pnpm lint
+      - pnpm typecheck
+      - pnpm check:architecture
+
+  format:
+    desc: Format the project
+    cmds:
+      - pnpm format
+
+  format:check:
+    desc: Verify formatting
+    cmds:
+      - pnpm format:check
+
+  hooks:install:
+    desc: Install Git hooks (run after git init)
+    cmds:
+      - pnpm exec lefthook install
+
+  changelog:
+    desc: Generate the changelog from Git history
+    cmds:
+      - git-cliff -o CHANGELOG.md

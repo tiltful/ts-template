@@ -1,4 +1,4 @@
-_subdirectory: template
+_subdirectory: "template/profiles/{{ framework }}"
 _templates_suffix: .jinja
 _answers_file: .copier-answers.yml
 _min_copier_version: "9.4.0"
@@ -44,6 +44,3 @@ architecture:
     Lightweight layered: layered
     Framework-native: framework-native
   default: fsd
-
-_tasks:
-  - command: ["{{ _copier_python }}", "scripts/apply-profile.py"]
