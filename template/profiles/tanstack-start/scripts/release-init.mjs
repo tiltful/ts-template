@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { stdout } from "node:process";
+import { URL } from "node:url";
 import { spawnSync } from "node:child_process";
 
 function git(...args) {
@@ -27,4 +29,4 @@ if (git("tag", "--list", "v*")) {
 git("remote", "get-url", "origin");
 git("tag", "--annotate", baselineTag, "--message", "Initial version v0.1.0 (baseline tag; not a published release)");
 git("push", "origin", baselineTag);
-process.stdout.write(`Pushed baseline tag ${baselineTag}. The first actual release can now be prepared with task release.\n`);
+stdout.write(`Pushed baseline tag ${baselineTag}. The first actual release can now be prepared with task release.\n`);
