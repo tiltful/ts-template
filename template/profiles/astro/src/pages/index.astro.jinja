@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+{% if architecture == "fsd" %}
+import { HomePage } from "@/architecture/fsd/pages/home";
+{% elif architecture == "layered" %}
+import { HomePage } from "@/architecture/layered/features/home";
+{% else %}
+import { HomePage } from "@/architecture/framework-native/components/home";
+{% endif %}
+---
+<Layout title="{{ project_name }}">
+  <HomePage />
+</Layout>

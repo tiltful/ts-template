@@ -1,0 +1,29 @@
+version: "3"
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  smoke:
+    desc: Generate and validate all supported template architectures
+    cmds:
+      - bash scripts/smoke-test.sh
+
+  check:
+    desc: Run repository-level checks
+    cmds:
+      - copier --version
+      - bash -n scripts/smoke-test.sh
+      - git diff --check
+
+  changelog:
+    desc: Generate the template repository changelog
+    cmds:
+      - git-cliff -o CHANGELOG.md
+
+  changelog:unreleased:
+    desc: Preview unreleased template changes
+    cmds:
+      - git-cliff --unreleased --strip header

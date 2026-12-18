@@ -1,0 +1,46 @@
+{
+  "name": "{{ project_name | lower | replace(' ', '-') }}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1",
+    "build": "nuxt build",
+    "start": "bun .output/server/index.mjs",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "nuxt prepare && nuxt typecheck",
+    "check:architecture": "bun scripts/check-architecture.mjs",
+    "commitlint": "commitlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "release": "bun run release:check && release-it",
+    "release:dry": "bun run release:check && release-it --dry-run",
+    "release:version": "release-it --release-version",
+    "release:notes": "release-it --changelog",
+    "release:patch": "bun run release:check && release-it -i patch",
+    "release:minor": "bun run release:check && release-it -i minor",
+    "release:major": "bun run release:check && release-it -i major",
+    "release:check": "bun run lint && bun run typecheck && bun run check:architecture && bun run build",
+    "release:init": "bun scripts/release-init.mjs"
+  },
+  "dependencies": {
+    "nuxt": "^4.2.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.0.0",
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^26.0.0",
+    "eslint": "^9.39.1",
+    "eslint-plugin-vue": "^10.5.1",
+    "lefthook": "^1.11.14",
+    "prettier": "^3.6.2",
+    "typescript": "^6.0.0",
+    "typescript-eslint": "^8.56.0",
+    "vue-tsc": "^3.2.0",
+    "release-it": "^21.3.0",
+    "release-it-git-cliff": "^0.2.1",
+    "git-cliff": "^2.14.2"
+  }
+}

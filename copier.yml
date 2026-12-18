@@ -1,0 +1,30 @@
+_subdirectory: "template/profiles/{{ framework }}"
+_templates_suffix: .jinja
+_answers_file: .copier-answers.yml
+_min_copier_version: "9.4.0"
+
+project_name:
+  type: str
+  help: "What is the name of your application?"
+  default: "{{ _folder_name }}"
+
+framework:
+  type: str
+  help: "Select the framework profile."
+  choices:
+    Next.js (App Router): nextjs
+    SvelteKit: sveltekit
+    Nuxt 4: nuxt
+    Astro 6: astro
+    Vite + React: vite-react
+    TanStack Start: tanstack-start
+  default: nextjs
+
+architecture:
+  type: str
+  help: "Choose the frontend application architecture."
+  choices:
+    Feature-Sliced Design: fsd
+    Lightweight layered: layered
+    Framework-native: framework-native
+  default: fsd

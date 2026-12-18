@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install dependencies
+        run: if [ -f bun.lock ]; then bun install --frozen-lockfile; else bun install; fi
+      - name: Lint
+        run: bun run lint
+      - name: Type check
+        run: bun run typecheck
+      - name: Architecture check
+        run: bun run check:architecture
+      - name: Commit message format
+        run: |
+          printf '✨ feat: smoke test\n' | bunx commitlint
+      - name: Production build
+        run: bun run build
+      - name: Production start smoke test
+        run: |
+          PORT=3000 NITRO_PORT=3000 bun run start > /tmp/app-start.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          if ! curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ >/dev/null; then
+            cat /tmp/app-start.log
+            exit 1
+          fi

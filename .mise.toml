@@ -1,0 +1,5 @@
+[tools]
+bun = "1.4.5"
+task = "3"
+uv = "0.14.0"
+"aqua:orhun/git-cliff" = "2.14.2"

@@ -2,27 +2,38 @@
 
 A reusable Copier template for modern TypeScript frontend and full-stack applications.
 
-The template is designed around selectable framework profiles, compatible runtimes and package managers, optional application integrations, and a consistent developer experience.
+## Available profiles
 
-## Planned framework profiles
+| Framework | Runtime | Package manager | Architecture |
+| --- | --- | --- | --- |
+| Next.js App Router | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native |
+| SvelteKit | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native |
+| Nuxt 4 | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native |
+| Astro 6 | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native |
+| Vite + React | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native |
+| TanStack Start | Bun 1.4.5 | Bun 1.4.5 | FSD, layered, framework-native |
 
-- Next.js
-- SvelteKit
-- Nuxt
-- Astro
-- TanStack Start
-- Vite + React (SPA)
+All 18 framework/architecture combinations pass the generated-project smoke suite; see [the compatibility matrix](docs/compatibility.md).
 
-Only supported runtime and package-manager combinations will be offered for each framework. Generated projects should contain only the dependencies and configuration required by the selected profile.
+## Generate a project
+
+```bash
+uvx copier copy gh:tiltful/ts-template ./my-app
+cd my-app
+mise install
+bun install
+bun run dev
+```
+
+Copier records the answers in `.copier-answers.yml`, allowing projects to receive future template updates.
 
 ## Goals
 
-- Reproducible project generation with Copier.
 - Strict TypeScript defaults and framework-appropriate conventions.
-- Optional UI, data, authentication, testing, and infrastructure integrations.
+- Three selectable architecture styles: Feature-Sliced Design, lightweight layered, and framework-native.
 - Consistent tooling: mise, go-task, Git hooks, Git-Cliff, CI, and dependency automation.
-- Smoke tests that generate and validate representative project profiles.
+- Smoke tests that generate and validate every supported framework/architecture combination.
 
 ## Status
 
-Work in progress. The initial implementation and compatibility matrix are being designed.
+All six framework profiles and all three architecture choices are implemented and validated. CI currently passes 18/18 generated combinations.

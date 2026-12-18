@@ -1,0 +1,33 @@
+# {{ project_name }}
+
+A full-stack React application built with TanStack Start, Vite, and Nitro.
+
+## Requirements
+
+- Bun 1.4.5
+
+## Getting started
+
+```bash
+mise install
+bun install
+bun run dev
+```
+
+## Architecture
+
+Selected architecture: **{{ architecture }}**.
+
+TanStack Start owns file-based routing in `src/routes`; `src/router.tsx` configures the router. Route files should remain thin adapters. The selected application architecture lives under `src/architecture/{{ architecture }}/`.
+
+The Nitro Vite plugin provides the Node.js production server and writes the deployable output to `.output/`.
+
+## Release workflow
+
+After the first project commit has been pushed to `main`, initialize the version history once:
+
+```bash
+task release:init
+```
+
+This pushes the baseline tag `v0.1.0` without publishing a GitHub Release. For subsequent releases, preview with `task release:dry`, then run `task release`. Git-Cliff calculates the next SemVer version from Gitmoji + Conventional Commits; release-it updates `package.json` and `CHANGELOG.md`, creates a release commit and annotated tag, and pushes them. Use `task release:patch`, `task release:minor`, or `task release:major` to choose the increment explicitly. GitHub Actions publishes the GitHub Release. These app templates do not publish to npm.

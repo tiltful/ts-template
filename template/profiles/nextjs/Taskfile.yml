@@ -1,0 +1,109 @@
+version: "3"
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  dev:
+    desc: Start the development server
+    cmds:
+      - bun run dev
+
+  build:
+    desc: Build for production
+    cmds:
+      - bun run build
+
+  start:
+    desc: Start the production server or preview
+    cmds:
+      - bun run start
+
+  lint:
+    desc: Run ESLint
+    cmds:
+      - bun run lint
+
+  typecheck:
+    desc: Run framework type checks
+    cmds:
+      - bun run typecheck
+
+  check:
+    desc: Run all static checks
+    cmds:
+      - bun run lint
+      - bun run typecheck
+      - bun run check:architecture
+
+  format:
+    desc: Format the project
+    cmds:
+      - bun run format
+
+  format:check:
+    desc: Verify formatting
+    cmds:
+      - bun run format:check
+
+  hooks:install:
+    desc: Install Git hooks (run after git init)
+    cmds:
+      - bunx lefthook install
+
+  changelog:
+    desc: Generate the changelog from Git history
+    cmds:
+      - git-cliff -o CHANGELOG.md
+
+  changelog:unreleased:
+    desc: Preview unreleased changelog entries
+    cmds:
+      - git-cliff --unreleased --strip header
+
+  release:check:
+    desc: Run checks and production build before releasing
+    cmds:
+      - bun run release:check
+
+  release:init:
+    desc: Create the initial v0.1.0 baseline tag (run once after pushing main)
+    cmds:
+      - bun run release:init
+
+  release:dry:
+    desc: Preview release without changing files or Git refs
+    cmds:
+      - bun run release:dry
+
+  release:version:
+    desc: Print the next version suggested by Git-Cliff
+    cmds:
+      - bun run release:version
+
+  release:notes:
+    desc: Preview unreleased release notes
+    cmds:
+      - bun run release:notes
+
+  release:
+    desc: Bump version, update changelog, commit, tag and push
+    cmds:
+      - bun run release
+
+  release:patch:
+    desc: Create a patch release
+    cmds:
+      - bun run release:patch
+
+  release:minor:
+    desc: Create a minor release
+    cmds:
+      - bun run release:minor
+
+  release:major:
+    desc: Create a major release
+    cmds:
+      - bun run release:major

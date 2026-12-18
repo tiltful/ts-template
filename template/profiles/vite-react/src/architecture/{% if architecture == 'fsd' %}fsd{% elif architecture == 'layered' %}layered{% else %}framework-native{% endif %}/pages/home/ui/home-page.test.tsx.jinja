@@ -1,0 +1,10 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { HomePage } from "@/architecture/{{ architecture }}/{{ 'pages' if architecture == 'fsd' else 'features' if architecture == 'layered' else 'components' }}/home";
+
+describe("HomePage", () => {
+  it("renders the generated application name", () => {
+    render(<HomePage />);
+    expect(screen.getByRole("heading", { name: "{{ project_name }}" })).toBeInTheDocument();
+  });
+});

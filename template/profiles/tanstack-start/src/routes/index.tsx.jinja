@@ -1,0 +1,16 @@
+import { createFileRoute } from "@tanstack/react-router";
+{% if architecture == "fsd" %}
+import { HomePage } from "@/architecture/fsd/pages/home";
+{% elif architecture == "layered" %}
+import { HomePage } from "@/architecture/layered/features/home";
+{% else %}
+import { HomePage } from "@/architecture/framework-native/components/home";
+{% endif %}
+
+export const Route = createFileRoute("/")({
+  component: HomeRoute,
+});
+
+function HomeRoute() {
+  return <HomePage />;
+}
