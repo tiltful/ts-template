@@ -8,6 +8,10 @@ A reusable Copier template for modern TypeScript frontend and full-stack applica
 | --- | --- | --- | --- |
 | Next.js App Router | Node.js 26 | pnpm 10 | FSD, layered, framework-native |
 | SvelteKit | Node.js 26 | pnpm 10 | FSD, layered, framework-native |
+| Nuxt 4 | Node.js 26 | pnpm 10 | FSD, layered, framework-native |
+| Astro 6 | Node.js 26 | pnpm 10 | FSD, layered, framework-native |
+| Vite + React | Node.js 26 | pnpm 10 | FSD, layered, framework-native |
+| TanStack Start | Node.js 26 | pnpm 10 | FSD, layered, framework-native |
 
 Only combinations listed in [the compatibility matrix](docs/compatibility.md) are currently supported. Planned frameworks are not exposed as working choices until their generated projects pass the smoke suite.
 
@@ -32,4 +36,4 @@ Copier records the answers in `.copier-answers.yml`, allowing projects to receiv
 
 ## Status
 
-Work in progress. Next.js and SvelteKit profiles are implemented and covered by generated-project smoke tests. Nuxt, Astro, Vite + React, and TanStack Start remain planned.
+Work in progress. All six framework profiles are scaffolded. Their full generated-project validation matrix is in progress; the compatibility matrix is the authority for which profiles are supported.

@@ -14,6 +14,10 @@ framework:
   choices:
     Next.js (App Router): nextjs
     SvelteKit: sveltekit
+    Nuxt 4: nuxt
+    Astro 6: astro
+    Vite + React: vite-react
+    TanStack Start: tanstack-start
   default: nextjs
 
 runtime:

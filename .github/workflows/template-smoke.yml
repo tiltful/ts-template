@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        framework: [nextjs, sveltekit]
+        framework: [nextjs, sveltekit, nuxt, astro, vite-react, tanstack-start]
         architecture: [fsd, layered, framework-native]
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +49,10 @@ jobs:
       - name: Type check
         working-directory: /tmp/generated
         run: pnpm typecheck
+      - name: Unit tests
+        if: matrix.framework == 'vite-react' || matrix.framework == 'tanstack-start'
+        working-directory: /tmp/generated
+        run: pnpm test
       - name: Architecture check
         working-directory: /tmp/generated
         run: pnpm check:architecture
@@ -62,10 +66,10 @@ jobs:
       - name: Production start smoke test
         working-directory: /tmp/generated
         run: |
-          pnpm start > /tmp/next-start.log 2>&1 &
+          PORT=3000 NITRO_PORT=3000 pnpm start > /tmp/app-start.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           if ! curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ >/dev/null; then
-            cat /tmp/next-start.log
+            cat /tmp/app-start.log
             exit 1
           fi

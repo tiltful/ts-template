@@ -8,16 +8,15 @@ This file is the source of truth for combinations exposed by the Copier question
 | --- | --- | --- | --- | --- |
 | Next.js App Router | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Generated install, lint, typecheck, architecture check, production build and start |
 | SvelteKit | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Generated install, ESLint, svelte-check, architecture check, production build and Node adapter start |
+| Nuxt 4 | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Validation pending |
+| Astro 6 | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Validation pending |
+| Vite + React | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Validation pending |
+| TanStack Start | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Validation pending |
 
 ## Planned
 
 | Framework | Runtime | Package manager | Status |
 | --- | --- | --- | --- |
-
-| Nuxt | Node.js | pnpm | Planned; requires Nuxt-specific aliases and boundaries |
-| Astro | Node.js | pnpm | Planned; filesystem routes remain framework-owned |
-| Vite + React | Node.js | pnpm | Planned |
-| TanStack Start | Node.js | pnpm | Planned |
 
 ## Support policy
 
