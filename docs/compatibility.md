@@ -1,8 +1,8 @@
 # Compatibility matrix
 
-This file is the source of truth for combinations exposed by the Copier questionnaire. A planned framework or runtime is not supported until its generated project passes the complete smoke test.
+This file is the source of truth for combinations exposed by the Copier questionnaire. Entries below are implemented scaffolds; none is certified as supported until its generated project passes the complete smoke test.
 
-## Supported
+## Implemented — validation pending
 
 | Framework | Runtime | Package manager | Architectures | Validation |
 | --- | --- | --- | --- | --- |
