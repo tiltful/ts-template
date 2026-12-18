@@ -15,11 +15,12 @@ concurrency:
 
 jobs:
   smoke:
-    name: Generate and build (${{ matrix.architecture }})
+    name: Generate and build (${{ matrix.framework }} / ${{ matrix.architecture }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
+        framework: [nextjs, sveltekit]
         architecture: [fsd, layered, framework-native]
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +36,8 @@ jobs:
       - name: Generate project
         run: |
           copier copy --trust --defaults \
-            --data "project_name=smoke-${{ matrix.architecture }}" \
+            --data "project_name=smoke-${{ matrix.framework }}-${{ matrix.architecture }}" \
+            --data "framework=${{ matrix.framework }}" \
             --data "architecture=${{ matrix.architecture }}" \
             . /tmp/generated
       - name: Install dependencies

@@ -6,13 +6,14 @@ This file is the source of truth for combinations exposed by the Copier question
 
 | Framework | Runtime | Package manager | Architectures | Validation |
 | --- | --- | --- | --- | --- |
-| Next.js App Router | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Generated install, lint, typecheck, architecture check, production build |
+| Next.js App Router | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Generated install, lint, typecheck, architecture check, production build and start |
+| SvelteKit | Node.js 26 | pnpm 10 | FSD, layered, framework-native | Generated install, ESLint, svelte-check, architecture check, production build and Node adapter start |
 
 ## Planned
 
 | Framework | Runtime | Package manager | Status |
 | --- | --- | --- | --- |
-| SvelteKit | Node.js | pnpm | Planned; requires its own route and FSD adapter |
+
 | Nuxt | Node.js | pnpm | Planned; requires Nuxt-specific aliases and boundaries |
 | Astro | Node.js | pnpm | Planned; filesystem routes remain framework-owned |
 | Vite + React | Node.js | pnpm | Planned |
@@ -22,7 +23,7 @@ This file is the source of truth for combinations exposed by the Copier question
 
 A combination is promoted to supported only after CI verifies:
 
-1. Copier generation for each offered architecture.
+1. Copier generation for every supported framework and offered architecture.
 2. Dependency installation with the selected package manager.
 3. ESLint and formatting checks.
 4. TypeScript type checking.
