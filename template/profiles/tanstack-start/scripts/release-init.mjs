@@ -27,6 +27,11 @@ if (git("tag", "--list", "v*")) {
   throw new Error("Version tags already exist; release initialization is only for a new repository.");
 }
 git("remote", "get-url", "origin");
+const localHead = git("rev-parse", "HEAD");
+const remoteMain = git("ls-remote", "origin", "refs/heads/main").split(/\\s+/)[0];
+if (remoteMain !== localHead) {
+  throw new Error("Push the current main commit to origin before initializing release tags.");
+}
 git("tag", "--annotate", baselineTag, "--message", "Initial version v0.1.0 (baseline tag; not a published release)");
 git("push", "origin", baselineTag);
 stdout.write(`Pushed baseline tag ${baselineTag}. The first actual release can now be prepared with task release.\n`);
