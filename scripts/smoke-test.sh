@@ -32,6 +32,8 @@ for framework in "${frameworks[@]}"; do
           printf "release tooling smoke test\\n" > RELEASE_SMOKE.md
           git add RELEASE_SMOKE.md
           git commit -m "✨ feat: exercise release tooling"
+          git push origin main
+      git push origin main
           next_version="$(bun run release:version)"
           [[ "$next_version" == *"0.2.0"* ]]
           bun run release:notes | grep -q "exercise release tooling"
