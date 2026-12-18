@@ -20,6 +20,23 @@ for framework in "${frameworks[@]}"; do
 
     echo "==> Installing dependencies ($framework / $architecture)"
     bun install --cwd "$target"
+    (
+      cd "$target"
+          git init -b main
+          git config user.name "Template Smoke Test"
+          git config user.email "template-smoke@example.invalid"
+          git add -A
+          git commit -m "✨ feat: initialize release fixture"
+          git tag -a v0.1.0 -m "Initial version v0.1.0"
+          printf "release tooling smoke test\\n" > RELEASE_SMOKE.md
+          git add RELEASE_SMOKE.md
+          git commit -m "✨ feat: exercise release tooling"
+          next_version="$(bun run release:version)"
+          [[ "$next_version" == *"0.2.0"* ]]
+          bun run release:notes | grep -q "exercise release tooling"
+          printf '🔖 chore(release): v0.2.0\\n' | bunx commitlint
+      
+    )
     bun --cwd "$target" run lint
     bun --cwd "$target" run typecheck
     if [[ "$framework" == "vite-react" || "$framework" == "tanstack-start" ]]; then
