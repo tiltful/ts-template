@@ -20,13 +20,13 @@ for framework in "${frameworks[@]}"; do
 
     echo "==> Installing dependencies ($framework / $architecture)"
     bun install --cwd "$target"
-    bun --cwd "$target" lint
-    bun --cwd "$target" typecheck
+    bun --cwd "$target" run lint
+    bun --cwd "$target" run typecheck
     if [[ "$framework" == "vite-react" || "$framework" == "tanstack-start" ]]; then
-      bun --cwd "$target" test
+      bun --cwd "$target" run test
     fi
-    bun --cwd "$target" check:architecture
-    bun --cwd "$target" build
+    bun --cwd "$target" run check:architecture
+    bun --cwd "$target" run build
     (
       cd "$target"
       PORT=3000 NITRO_PORT=3000 bun run start > "$TMP_DIR/$framework-$architecture-start.log" 2>&1 &
