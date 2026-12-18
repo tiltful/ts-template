@@ -1,7 +1,7 @@
 {% if architecture == "fsd" %}import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
-const root = path.resolve("src");
+const root = path.resolve("src/architecture/fsd");
 const layers = ["app", "pages", "widgets", "features", "entities", "shared"];
 const allowed = {
   app: new Set(["pages", "widgets", "features", "entities", "shared"]),
@@ -30,7 +30,7 @@ for (const file of await collect(root)) {
   if (!layers.includes(sourceLayer)) continue;
   const sourceSlice = relative.length > 2 ? relative[1] : null;
   const source = await readFile(file, "utf8");
-  const imports = [...source.matchAll(/(?:from\s*|import\s*)["']@\/([^"']+)["']/g)];
+  const imports = [...source.matchAll(/(?:from\s*|import\s*)["']@\/architecture\/fsd\/([^"']+)["']/g)];
 
   for (const match of imports) {
     const target = match[1].split("/");

@@ -35,4 +35,4 @@ Selected profile: **{{ architecture }}**.
 - `layered`: a lightweight feature-oriented structure.
 - `framework-native`: keep the framework conventions with a small components directory.
 
-The Next.js App Router lives in the root `app/` directory. In the FSD profile, it is a framework-owned routing layer; the FSD application code lives under `src/`.
+The Next.js App Router lives in the root `app/` directory. In the FSD profile, framework routing is kept separate from the FSD layers under `src/architecture/fsd/`. This namespace is intentional: Next.js reserves `src/pages/` for its Pages Router.

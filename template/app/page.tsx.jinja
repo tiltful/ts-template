@@ -1,9 +1,9 @@
 {% if architecture == "fsd" %}
-import { HomePage } from "@/pages/home";
+import { HomePage } from "@/architecture/fsd/pages/home";
 {% elif architecture == "layered" %}
-import { HomePage } from "@/features/home";
+import { HomePage } from "@/architecture/layered/features/home";
 {% else %}
-import { HomePage } from "@/components/home-page";
+import { HomePage } from "@/architecture/framework-native/components/home";
 {% endif %}
 
 export default function Page() {

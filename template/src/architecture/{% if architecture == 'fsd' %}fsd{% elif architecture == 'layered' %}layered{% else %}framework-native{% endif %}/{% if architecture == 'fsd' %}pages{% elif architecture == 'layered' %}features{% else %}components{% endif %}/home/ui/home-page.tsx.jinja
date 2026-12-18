@@ -1,9 +1,9 @@
 {% if architecture == "fsd" %}
-import { Welcome } from "@/features/welcome";
+import { Welcome } from "@/architecture/fsd/features/welcome";
 {% elif architecture == "layered" %}
-import { Welcome } from "@/shared/welcome";
+import { Welcome } from "@/architecture/layered/shared/welcome";
 {% else %}
-import { Welcome } from "@/components/welcome";
+import { Welcome } from "@/architecture/framework-native/components/welcome";
 {% endif %}
 
 export function HomePage() {

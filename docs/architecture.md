@@ -158,9 +158,10 @@ FSD is a shared architectural model, not one identical directory layout copied b
 
 **Next.js App Router**
 - Keep Next.js route conventions in its framework-owned `app/` directory.
-- Keep the FSD application architecture in a separate source tree (for example, `src/` with `pages/`, `widgets/`, `features/`, `entities/`, and `shared/`).
+- Keep the FSD application architecture in a separate source tree. For this Next.js adapter, place the layers under `src/architecture/fsd/` (for example, `pages/`, `features/`, `entities/`, and `shared/`).
+- Do not use `src/pages/`: Next.js reserves that path for the Pages Router, and it conflicts with the FSD `pages` layer.
 - Route entries, layouts, loading/error boundaries, and route handlers should be thin adapters that compose or delegate to the appropriate FSD public APIs.
-- Avoid confusing Next.js's reserved `app/` directory with the FSD `app` layer; document the distinction explicitly.
+- Keep the Next.js App Router in the root `app/` directory. Its framework-owned routing tree is separate from the FSD `app` layer.
 
 **SvelteKit**
 - SvelteKit's filesystem routing and `$lib` conventions need an explicit adapter; do not simply drop a generic FSD tree into `src/lib`.
