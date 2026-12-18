@@ -1,6 +1,6 @@
 const headerPattern = /^(\p{Extended_Pictographic}(?:\uFE0F)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F)?)*)\s(feat|fix|docs|refactor|perf|test|build|ci|chore|revert)(?:\(([^)]+)\))?: (.+)$/u;
 
-export default {
+const config = {
   parserPreset: {
     parserOpts: {
       headerPattern,
@@ -15,3 +15,5 @@ export default {
     "subject-full-stop": [2, "never", "."],
   },
 };
+
+export default config;

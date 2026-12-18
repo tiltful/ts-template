@@ -9,7 +9,7 @@
     "dev": "nuxt dev --host 127.0.0.1",
     "build": "nuxt build",
     "start": "node .output/server/index.mjs",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "typecheck": "nuxt prepare && nuxt typecheck",
     "check:architecture": "node scripts/check-architecture.mjs",
     "commitlint": "commitlint",
@@ -31,5 +31,9 @@
     "typescript": "^6.0.0",
     "typescript-eslint": "^8.56.0",
     "vue-tsc": "^3.2.0"
+  }
+  ,
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "lefthook", "sharp"]
   }
 }
