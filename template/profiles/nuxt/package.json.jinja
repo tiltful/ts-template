@@ -10,7 +10,7 @@
     "start": "bun .output/server/index.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "nuxt prepare && nuxt typecheck",
-    "check:architecture": "node scripts/check-architecture.mjs",
+    "check:architecture": "bun scripts/check-architecture.mjs",
     "commitlint": "commitlint",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
