@@ -3,12 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26.0.0" },
-  "packageManager": "pnpm@10.0.0",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "nuxt dev --host 127.0.0.1",
     "build": "nuxt build",
-    "start": "node .output/server/index.mjs",
+    "start": "bun .output/server/index.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "nuxt prepare && nuxt typecheck",
     "check:architecture": "node scripts/check-architecture.mjs",
@@ -31,9 +30,5 @@
     "typescript": "^6.0.0",
     "typescript-eslint": "^8.56.0",
     "vue-tsc": "^3.2.0"
-  }
-  ,
-  "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "lefthook", "sharp"]
   }
 }
