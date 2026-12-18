@@ -42,3 +42,13 @@ tasks:
     desc: Format the project
     cmds:
       - pnpm format
+
+  hooks:install:
+    desc: Install Git hooks (run after git init)
+    cmds:
+      - pnpm exec lefthook install
+
+  changelog:
+    desc: Generate the changelog from Git history
+    cmds:
+      - git-cliff -o CHANGELOG.md

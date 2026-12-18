@@ -2,3 +2,4 @@
 node = "26"
 pnpm = "10.0.0"
 task = "3"
+git-cliff = "2"
