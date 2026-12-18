@@ -19,17 +19,17 @@ for framework in "${frameworks[@]}"; do
       "$ROOT_DIR" "$target"
 
     echo "==> Installing dependencies ($framework / $architecture)"
-    pnpm --dir "$target" install --no-frozen-lockfile
-    pnpm --dir "$target" lint
-    pnpm --dir "$target" typecheck
+    bun install --cwd "$target"
+    bun --cwd "$target" lint
+    bun --cwd "$target" typecheck
     if [[ "$framework" == "vite-react" || "$framework" == "tanstack-start" ]]; then
-      pnpm --dir "$target" test
+      bun --cwd "$target" test
     fi
-    pnpm --dir "$target" check:architecture
-    pnpm --dir "$target" build
+    bun --cwd "$target" check:architecture
+    bun --cwd "$target" build
     (
       cd "$target"
-      PORT=3000 NITRO_PORT=3000 pnpm start > "$TMP_DIR/$framework-$architecture-start.log" 2>&1 &
+      PORT=3000 NITRO_PORT=3000 bun run start > "$TMP_DIR/$framework-$architecture-start.log" 2>&1 &
       server_pid=$!
       trap 'kill "$server_pid" 2>/dev/null || true' EXIT
       if ! curl --fail --silent --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ >/dev/null; then
