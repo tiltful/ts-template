@@ -22,23 +22,23 @@ for framework in "${frameworks[@]}"; do
     bun install --cwd "$target"
     (
       cd "$target"
-          git init -b main
-          git config user.name "Template Smoke Test"
-          git config user.email "template-smoke@example.invalid"
-      git remote add origin https://github.com/example/release-smoke.git
-          git add -A
-          git commit -m "✨ feat: initialize release fixture"
-          git tag -a v0.1.0 -m "Initial version v0.1.0"
-          printf "release tooling smoke test\\n" > RELEASE_SMOKE.md
-          git add RELEASE_SMOKE.md
-          git commit -m "✨ feat: exercise release tooling"
-          git push origin main
+      git init -b main
+      git init --bare "$TMP_DIR/$framework-$architecture-remote.git"
+      git remote add origin "$TMP_DIR/$framework-$architecture-remote.git"
+      git config user.name "Template Smoke Test"
+      git config user.email "template-smoke@example.invalid"
+      git add -A
+      git commit -m "✨ feat: initialize release fixture"
+      git push -u origin main
+      bun run release:init
+      printf "release tooling smoke test\\n" > RELEASE_SMOKE.md
+      git add RELEASE_SMOKE.md
+      git commit -m "✨ feat: exercise release tooling"
       git push origin main
-          next_version="$(bun run release:version)"
-          [[ "$next_version" == *"0.2.0"* ]]
-          bun run release:notes | grep -q "exercise release tooling"
-          printf '🔖 chore(release): v0.2.0\\n' | bunx commitlint
-      
+      next_version="$(bun run release:version)"
+      [[ "$next_version" == *"0.2.0"* ]]
+      bun run release:notes | grep -q "exercise release tooling"
+      printf '🔖 chore(release): v0.2.0\\n' | bunx commitlint
     )
     bun --cwd "$target" run lint
     bun --cwd "$target" run typecheck
