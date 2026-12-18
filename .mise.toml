@@ -1,0 +1,5 @@
+[tools]
+node = "26"
+pnpm = "10"
+task = "3"
+uv = "latest"

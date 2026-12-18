@@ -1,0 +1,19 @@
+version: "3"
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  smoke:
+    desc: Generate and validate all supported template architectures
+    cmds:
+      - bash scripts/smoke-test.sh
+
+  check:
+    desc: Run repository-level checks
+    cmds:
+      - python -c "import yaml; yaml.safe_load(open('copier.yml', encoding='utf-8'))"
+      - bash -n scripts/smoke-test.sh
+      - git diff --check

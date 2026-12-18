@@ -2,22 +2,28 @@
 
 A reusable Copier template for modern TypeScript frontend and full-stack applications.
 
-The template is designed around selectable framework profiles, compatible runtimes and package managers, optional application integrations, and a consistent developer experience.
+## Supported profiles
 
-## Planned framework profiles
+| Framework | Runtime | Package manager | Architecture |
+| --- | --- | --- | --- |
+| Next.js App Router | Node.js 26 | pnpm 10 | FSD, layered, framework-native |
 
-- Next.js
-- SvelteKit
-- Nuxt
-- Astro
-- TanStack Start
-- Vite + React (SPA)
+Only combinations listed in [the compatibility matrix](docs/compatibility.md) are currently supported. Planned frameworks are not exposed as working choices until their generated projects pass the smoke suite.
 
-Only supported runtime and package-manager combinations will be offered for each framework. Generated projects should contain only the dependencies and configuration required by the selected profile.
+## Generate a project
+
+```bash
+uvx copier copy gh:tiltful/ts-template ./my-app
+cd my-app
+mise install
+pnpm install
+pnpm dev
+```
+
+Copier records the answers in `.copier-answers.yml`, allowing projects to receive future template updates.
 
 ## Goals
 
-- Reproducible project generation with Copier.
 - Strict TypeScript defaults and framework-appropriate conventions.
 - Optional UI, data, authentication, testing, and infrastructure integrations.
 - Consistent tooling: mise, go-task, Git hooks, Git-Cliff, CI, and dependency automation.
@@ -25,4 +31,4 @@ Only supported runtime and package-manager combinations will be offered for each
 
 ## Status
 
-Work in progress. The initial implementation and compatibility matrix are being designed.
+Work in progress. Next.js is the first implemented profile. SvelteKit, Nuxt, Astro, Vite + React, and TanStack Start remain planned.
