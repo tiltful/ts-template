@@ -28,7 +28,7 @@ if (git("tag", "--list", "v*")) {
 }
 git("remote", "get-url", "origin");
 const localHead = git("rev-parse", "HEAD");
-const remoteMain = git("ls-remote", "origin", "refs/heads/main").split(/\\s+/)[0];
+const remoteMain = git("ls-remote", "origin", "refs/heads/main").split(/\s+/)[0];
 if (remoteMain !== localHead) {
   throw new Error("Push the current main commit to origin before initializing release tags.");
 }
