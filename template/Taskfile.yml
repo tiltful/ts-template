@@ -9,49 +9,49 @@ tasks:
   dev:
     desc: Start the development server
     cmds:
-      - pnpm dev
+      - bun run dev
 
   build:
     desc: Build for production
     cmds:
-      - pnpm build
+      - bun run build
 
   start:
     desc: Start the production server or preview
     cmds:
-      - pnpm start
+      - bun run start
 
   lint:
     desc: Run ESLint
     cmds:
-      - pnpm lint
+      - bun run lint
 
   typecheck:
     desc: Run framework type checks
     cmds:
-      - pnpm typecheck
+      - bun run typecheck
 
   check:
     desc: Run all static checks
     cmds:
-      - pnpm lint
-      - pnpm typecheck
-      - pnpm check:architecture
+      - bun run lint
+      - bun run typecheck
+      - bun run check:architecture
 
   format:
     desc: Format the project
     cmds:
-      - pnpm format
+      - bun run format
 
   format:check:
     desc: Verify formatting
     cmds:
-      - pnpm format:check
+      - bun run format:check
 
   hooks:install:
     desc: Install Git hooks (run after git init)
     cmds:
-      - pnpm exec lefthook install
+      - bunx lefthook install
 
   changelog:
     desc: Generate the changelog from Git history
