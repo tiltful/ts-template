@@ -41,5 +41,5 @@ architecture:
     Framework-native: framework-native
   default: fsd
 
-tasks:
-  - command: "python scripts/apply-profile.py"
+_tasks:
+  - command: ["{{ _copier_python }}", "scripts/apply-profile.py"]
