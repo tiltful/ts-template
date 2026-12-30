@@ -37,6 +37,12 @@ jobs:
             --data "framework=${{ matrix.framework }}" \
             --data "architecture=${{ matrix.architecture }}" \
             . /tmp/generated
+      - name: Verify generated security workflows
+        run: |
+          test -f /tmp/generated/.github/workflows/codeql.yml
+          test -f /tmp/generated/.github/workflows/osv-scanner-pr.yml
+          test -f /tmp/generated/.github/workflows/osv-scanner-scheduled.yml
+          test -f /tmp/generated/renovate.json
       - name: Install dependencies
         working-directory: /tmp/generated
         run: if [ -f bun.lock ]; then bun install --frozen-lockfile; else bun install; fi
